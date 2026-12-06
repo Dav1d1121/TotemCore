@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>net.totemmc.test</groupId>
+  <artifactId>totemcore-nexo-it</artifactId>
+  <version>1</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- supplied on the command line: -Dtotemcore.jar=... -Dnexo.jar=... -->
+    <totemcore.jar>${project.basedir}/../dist/TotemCore-1.24.5-nexo.jar</totemcore.jar>
+    <original.jar>none</original.jar>
+    <nexo.jar>${project.basedir}/nexo-1.30.jar</nexo.jar>
+  </properties>
+  <repositories>
+    <repository><id>papermc</id><url>https://repo.papermc.io/repository/maven-public/</url></repository>
+  </repositories>
+  <dependencyManagement><dependencies><dependency><groupId>org.junit</groupId><artifactId>junit-bom</artifactId><version>5.13.4</version><type>pom</type><scope>import</scope></dependency></dependencies></dependencyManagement>
+  <dependencies>
+    <dependency><groupId>org.mockbukkit.mockbukkit</groupId><artifactId>mockbukkit-v1.21</artifactId><version>4.116.3</version><scope>test</scope></dependency>
+    <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>1.21.11-R0.1-SNAPSHOT</version><scope>test</scope></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.13.4</version><scope>test</scope></dependency>
+    <dependency><groupId>org.junit.platform</groupId><artifactId>junit-platform-launcher</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-stdlib</artifactId><version>2.2.20</version><scope>test</scope></dependency>
+    <dependency><groupId>net.totemmc.local</groupId><artifactId>totemcore</artifactId><version>1</version><scope>system</scope><systemPath>${totemcore.jar}</systemPath></dependency>
+    <dependency><groupId>net.totemmc.local</groupId><artifactId>nexo</artifactId><version>1</version><scope>system</scope><systemPath>${nexo.jar}</systemPath></dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version><configuration><forkCount>1</forkCount><reuseForks>false</reuseForks><systemPropertyVariables><totemcore.jar>${totemcore.jar}</totemcore.jar><original.jar>${original.jar}</original.jar></systemPropertyVariables></configuration></plugin>
+    </plugins>
+  </build>
+</project>

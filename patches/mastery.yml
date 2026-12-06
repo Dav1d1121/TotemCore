@@ -1,0 +1,32 @@
+# Gameplay changes require a restart. Data is saved in data.yml alongside wallets.
+# Totem combat power and cooldowns are deliberately unchanged by mastery.
+disabled-worlds: []
+switch:
+  coins: 10
+  cooldown-days: 7
+xp:
+  per-cast: 10
+  per-spirit-activity: 5
+  minimum-interval-seconds: 60
+  daily-cap: 300
+rewards:
+  shards-per-level: 2
+market:
+  spirit: {shards: 40}
+  ember: {shards: 80}
+  glacier: {shards: 80}
+  gale: {shards: 80}
+  tide: {shards: 80}
+  bloom: {shards: 80}
+  titan: {shards: 80}
+  shadow: {shards: 80}
+  fury: {shards: 80}
+  skyward: {shards: 80}
+  purity: {shards: 80}
+
+# Stationary Nexo model (Nexo item id). Missing pack/plugin retains the vanilla NPC.
+npc-model:
+  enabled: true
+  item: totem_master_npc
+  scale: 1.0
+  yaw-offset: 180

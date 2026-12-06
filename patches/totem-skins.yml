@@ -1,0 +1,21 @@
+# Nexo item ids (bare ids, no namespace), not resource-pack model paths. Restart or /nexo reload after edits.
+# "purity" has no Nexo item yet; it keeps the vanilla totem appearance until purity_totem exists.
+items:
+  spirit: spirit_totem
+  ember: ember_totem
+  glacier: glacier_totem
+  gale: thunder_totem
+  tide: tide_totem
+  bloom: emerald_bloom_totem
+  titan: titan_totem
+  shadow: shadow_totem
+  fury: fury_totem
+  skyward: skyward_totem
+  purity: purity_totem
+legacy:
+  # Recognise untagged ItemsAdder-era totems by their old item model / model data (no ItemsAdder needed).
+  identify-by-model: true
+menu:
+  # Pixel shift applied before menu background glyphs (ItemsAdder used -8). Needs Nexo shift_font: minecraft:default.
+  # Use 0 when the offset is baked into the glyph texture (works with any shift_font).
+  background-offset: -8

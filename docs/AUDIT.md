@@ -1,6 +1,8 @@
 # TotemCore 1.24.4-unified — ItemsAdder → Nexo audit (phase 1)
 
-Status: **audit complete, permission hotfix done, Nexo migration NOT yet implemented** (blocked on inputs, see bottom).
+Status: **audit complete; Nexo migration implemented and tested against a mocked server + the real Nexo 1.30 API classes. NOT yet run on a real Paper server.** See `DELIVERABLES.md` for everything else.
+
+> Correction to the first revision of this audit: its ItemsAdder grep only searched `net/` and the bundled configs and missed `com/totemmc/**`, `com/totemsmp/**`, `com/velociiity/**`. The sweep was repeated over the whole JAR (excluding SQL drivers): ItemsAdder references exist **only** in the four classes and three config files listed below. The same blind spot hid two extra legacy chat handlers (`TotemClans.chatInput`, `AdminEditor.onChat`), now migrated too (5 classes in total).
 
 ## 0. Source situation
 Only the compiled JAR was supplied (no `.java`). Plan: decompile (Vineflower) only the affected classes, change them,
@@ -71,11 +73,8 @@ All three only intercept a message when that player has a pending prompt (cancel
 `AsyncChatEvent` (+ `PlainTextComponentSerializer`) is mechanical and low risk, but touches large classes — planned as a
 separate, tested step.
 
-## 7. Blocked — what I need to finish
-1. **Nexo 1.30 JAR** (or its API artifact). `repo.nexomc.com`/GitHub are unreachable from this sandbox, so I cannot compile
-   against or run Nexo; writing against a remembered API would be unverified.
-2. **Converted Nexo config** (items + glyph/font files + pack namespaces), to confirm IDs, glyph names for
-   `<panel>_<rows>` backgrounds, `totemgui` icon models, and the duplicate `totem_master_npc`.
-3. Decision on Purity (commission art / hide / explicit placeholder).
-4. Ideally the original source or confirmation that decompile-and-patch of the 4–7 affected classes is acceptable.
-5. For live testing: a Paper 1.21.11 runtime (not downloadable here) or a test server I can be given logs from.
+## 7. Newly confirmed from the supplied Nexo config
+* Totem ids/CMD match the task table exactly (`emerald_bloom_totem`=10000 … `ember_totem`=10009). `purity_totem` does not exist.
+* `totem_master_npc` and `totemmaster_totem_master_npc` are identical PAPER items (model `totemmaster:npc/totem_master`); either works. The *furniture* `totem_master` (namespace `totemmc_npc`, the one with the unsupported `fixed_rotation`) is **not** referenced by TotemCore, which uses a plain `ItemDisplay`.
+* **There is no `totemgui` namespace anywhere in the converted Nexo items, glyphs or pack.** The menu backgrounds (`totemgui:<panel>_<rows>` glyphs) and menu icon models (`item_model totemgui:<icon>`) were never converted. Menus therefore render with their normal vanilla titles/icons (same graceful fallback as when ItemsAdder is absent) until those assets are supplied.
+* Your Nexo `settings.yml` has `shift_font: nexo:shift`. Inventory titles cannot carry a font, so the old `-8` offset only works with `shift_font: minecraft:default`, or with the offset baked into the glyph texture and `menu.background-offset: 0`.

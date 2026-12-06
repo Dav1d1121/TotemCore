@@ -1,0 +1,10 @@
+totem_master_npc:
+  itemname: <aqua>Totem Master
+  material: PAPER
+  Pack:
+    model: totemmaster:npc/totem_master
+totemmaster_totem_master_npc:
+  itemname: <aqua>Totem Master
+  material: PAPER
+  Pack:
+    model: totemmaster:npc/totem_master

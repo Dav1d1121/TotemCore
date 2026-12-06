@@ -1,0 +1,60 @@
+emerald_bloom_totem:
+  itemname: Emerald Bloom Totem
+  material: TOTEM_OF_UNDYING
+  Pack:
+    model: totemmc:item/emerald_bloom_totem
+    custom_model_data: 10000
+titan_totem:
+  itemname: Titan Totem
+  material: TOTEM_OF_UNDYING
+  Pack:
+    model: totemmc:item/titan_totem
+    custom_model_data: 10001
+skyward_totem:
+  itemname: Skyward Totem
+  material: TOTEM_OF_UNDYING
+  Pack:
+    model: totemmc:item/skyward_totem
+    custom_model_data: 10002
+spirit_totem:
+  itemname: Spirit Totem
+  material: TOTEM_OF_UNDYING
+  Pack:
+    model: totemmc:item/spirit_totem
+    custom_model_data: 10003
+thunder_totem:
+  itemname: Thunder Totem
+  material: TOTEM_OF_UNDYING
+  Pack:
+    model: totemmc:item/thunder_totem
+    custom_model_data: 10004
+fury_totem:
+  itemname: Fury Totem
+  material: TOTEM_OF_UNDYING
+  Pack:
+    model: totemmc:item/fury_totem
+    custom_model_data: 10005
+shadow_totem:
+  itemname: Shadow Totem
+  material: TOTEM_OF_UNDYING
+  Pack:
+    model: totemmc:item/shadow_totem
+    custom_model_data: 10006
+glacier_totem:
+  itemname: Glacier Totem
+  material: TOTEM_OF_UNDYING
+  Pack:
+    model: totemmc:item/glacier_totem
+    custom_model_data: 10007
+tide_totem:
+  itemname: Tide Totem
+  material: TOTEM_OF_UNDYING
+  Pack:
+    model: totemmc:item/tide_totem
+    custom_model_data: 10008
+ember_totem:
+  itemname: Ember Totem
+  material: TOTEM_OF_UNDYING
+  Pack:
+    model: totemmc:item/ember_totem
+    custom_model_data: 10009

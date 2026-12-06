@@ -1,5 +1,5 @@
 name: TotemCore
-version: 1.24.4-unified
+version: 1.24.5-unified
 main: net.totemmc.TotemCore
 api-version: 1.21.11
 author: MRxVellociiity
@@ -7,7 +7,7 @@ softdepend:
 - floodgate
 - Geyser-Spigot
 - PlaceholderAPI
-- ItemsAdder
+- Nexo
 - Multiverse-Core
 - LuckPerms
 - Essentials
