@@ -1,0 +1,636 @@
+name: TotemCore
+version: 1.24.4-unified
+main: net.totemmc.TotemCore
+api-version: 1.21.11
+author: MRxVellociiity
+softdepend:
+- floodgate
+- Geyser-Spigot
+- PlaceholderAPI
+- ItemsAdder
+- Multiverse-Core
+- LuckPerms
+- Essentials
+- Votifier
+- NuVotifier
+description: TotemMC Survival with integrated network plugins
+commands:
+  totemui:
+    description: Choose a menu layout
+    usage: /totemui <mobile|classic|auto>
+  pack:
+    description: Open your private TotemPacks vaults
+    aliases: [totempacks]
+    usage: /pack
+  totemac:
+    description: TotemMC anti-cheat administration
+    usage: /totemac <alerts|status|reload>
+    permission: totemac.staff
+  broadcast:
+    description: Send a chat broadcast. Use \n for a new line.
+    usage: /broadcast <message>
+    aliases: [bc]
+    permission: totembroadcast.send
+  totembroadcast:
+    description: Send, preview, or list broadcast templates and reload settings.
+    usage: /totembroadcast <send|preview|list|countdown|reload>
+    aliases: [tbc]
+    permission: totembroadcast.use
+  discordboards:
+    aliases: [tdb]
+    description: Manage the TotemMC Discord leaderboard
+    permission: totemdiscordboards.admin
+  totemessenceshop:
+    description: Open the Essence Shop
+    usage: /totemessenceshop
+  events:
+    description: Open the TotemMC event calendar and rewards
+    aliases: [totemevents]
+  eventadmin:
+    description: Manage the TotemMC event calendar
+    permission: totemevents.admin
+  totemfishing:
+    description: Open the TotemMC fishing guide and catch journal
+    permission: totemfishing.use
+  totemgear:
+    description: Open the TotemSMP Gear Workshop
+    usage: /totemgear [sets|claim|reload]
+    permission: totemgear.use
+    aliases: [gearworkshop]
+  invite:
+    description: Referral rewards and redemption
+    usage: /invite
+    permission: toteminvite.use
+  inviteadmin:
+    description: Referral administration
+    permission: toteminvite.admin
+  ownerpanel:
+    aliases: [opanel, ownerspanel]
+    description: Open the owner dashboard; console manages the owner UUID list
+    usage: /ownerpanel
+  ownerinput:
+    description: Submit private owner-panel input
+    usage: /ownerinput <value|cancel>
+
+  donationstore:
+    aliases: [donate, totemstore]
+    description: Browse donation listings; owners can use /donationstore edit
+    usage: /donationstore [edit]
+  vote:
+    description: Open the TotemMC vote menu.
+    usage: /vote [links|stats|top|claim]
+    permission: totemvoting.use
+  totemvoting:
+    description: Manage and test TotemVoting.
+    usage: /totemvoting <status|reload|test <player> <site-id>>
+    permission: totemvoting.admin
+  perks:
+    description: Browse, unlock and equip survival perks
+    aliases: [vperks, velociiitysperks]
+    usage: /perks [help]
+    permission: velociiitysperks.use
+  perksadmin:
+    description: Manage perk points and ritual altars
+    usage: /perksadmin help
+    permission: velociiitysperks.admin
+  totembot-reward-item:
+    description: Save the held item as a Discord reward option
+    usage: /totembot-reward-item <reward-key>
+    permission: totembotbridge.reward.admin
+  christmasadvent:
+    description: View the Christmas Advent calendar.
+    aliases: [advent]
+    usage: /christmasadvent [reload]
+  cosmetics:
+    description: Open your cosmetics wardrobe
+    aliases: [cosmetic, wardrobe]
+    usage: /cosmetics [reload]
+  skills:
+    description: Open skill overview
+  skill:
+    description: Open a skill detail
+  skilltree:
+    description: Open skill talent menu
+  skilltop:
+    description: View top skills
+  skillprestige:
+    description: Prestige a level 100 skill
+  skillboosters:
+    description: View XP multiplier
+  totemskills:
+    description: Admin commands
+  discord:
+    description: Open the TotemMC Discord menu
+    usage: /discord
+  warps:
+    aliases:
+    - warp
+    description: Browse and use TotemMC destinations
+    permission: totemmc.warps.use
+    usage: /warps [destination]
+  setwarp:
+    description: Set a TotemMC warp at your current location
+    permission: totemmc.warps.admin
+    usage: /setwarp <destination>
+  delwarp:
+    description: Clear a TotemMC warp location
+    permission: totemmc.warps.admin
+    usage: /delwarp <destination>
+  kiteditor:
+    description: Edit kit contents and settings in-game
+    permission: totemmc.kits.admin
+  totemmastery:
+    description: Open Spirit Guardian mastery, rewards and specialization
+  totemnpc:
+    description: Create or remove the Spirit Guardian
+    permission: totemmc.guardian.admin
+  spiritmarket:
+    description: Buy and sell custom totems using Shards
+  totemleaderboard:
+    description: View overall and per-totem mastery leaderboards
+  servermanager:
+    aliases:
+    - tmmanager
+    description: Open the temporary TotemMC Server Manager
+    permission: totemmc.servermanager
+    usage: /servermanager
+  farming:
+    aliases:
+    - farm
+    - farms
+    description: Open the TotemMC farming hub
+    usage: /farming
+  staffranks:
+    description: Owner-only in-game staff rank permission editor
+    usage: /staffranks
+  staff:
+    description: Open embedded StaffEssentials menu
+  sepunish:
+    description: StaffEssentials sepunish command
+  sehistory:
+    description: StaffEssentials sehistory command
+  sereport:
+    description: StaffEssentials sereport command
+  sereports:
+    description: StaffEssentials sereports command
+  sefreeze:
+    description: StaffEssentials sefreeze command
+  seedit:
+    description: StaffEssentials seedit command
+  staffreload:
+    description: StaffEssentials staffreload command
+  owner:
+    description: Owner-only TotemCore administration dashboard
+    permission: totemmc.owner
+  guide:
+    aliases:
+    - playerguide
+    - helpguide
+    description: Open the TotemMC player guide
+  scoreboard:
+    aliases:
+    - sb
+    description: Toggle your TotemMC scoreboard or reload its configuration
+  essence:
+    usage: /essence [balance|pay <player> <amount>|give|take|set <player> <amount>|reload]
+    description: Open the Essence menu or manage balances
+  essenceshop:
+    description: Open Essence Shop
+  shardshop:
+    description: Open Shard Shop
+  currencyshopadmin:
+    description: Customize Essence and Shard Shops
+    permission: totemmc.shops.admin
+  shulkerbase:
+    aliases:
+    - portablebase
+    - sbase
+    description: Open or administer portable ShulkerBase
+  fishing:
+    aliases:
+    - fishmarket
+    - fish
+    description: Custom fishing collection and fish merchant
+  bodyguard:
+    aliases:
+    - minion
+    - bodyguards
+    description: Purchase, command and upgrade your bodyguard minion
+  coinshop:
+    description: Open TotemMC coin shop
+  shopcoins:
+    description: Check coin shop balance
+  customitems:
+    aliases:
+    - titems
+    description: TotemMC special items and admin give command
+  totemmc:
+    aliases:
+    - totems
+    description: List and administer all eleven totems
+  totem:
+    aliases:
+    - tm
+    - menu
+    description: TotemMC survival menu and commands
+  spawn:
+    description: Travel to the TotemMC server spawn
+  setspawn:
+    description: Save the TotemMC server spawn at your current location
+    permission: totemmc.admin
+    usage: /setspawn
+  sethome: {}
+  home: {}
+  delhome: {}
+  kits:
+    description: Browse Owned Kits and Premium Kits
+    usage: /kits
+  totemkitadmin:
+    description: Manage premium kit ownership from the server console
+    usage: /totemkitadmin <grant|revoke> <player-or-uuid> <kit-id>
+  kit: {}
+  balance:
+    aliases:
+    - bal
+  pay: {}
+  shop: {}
+  sell: {}
+  sellall:
+    description: Sell all eligible vanilla items from your inventory
+    usage: /sellall
+  claim:
+    description: Claim your chunk or a rectangle of chunks in the survival world
+    usage: /claim [length] [width]
+  unclaim: {}
+  trust: {}
+  untrust: {}
+  claims: {}
+  pvp: {}
+  rtp: {}
+  rtpportal:
+    description: Manage walk-on RTP portal blocks
+    permission: totemmc.admin.rtpportal
+  tpa: {}
+  tpaccept: {}
+  generators:
+    aliases:
+    - generatorshop
+    - genz
+    description: Open the Generator Shop
+  progression:
+    aliases:
+    - economy
+    description: Open the TotemMC wallet and progression menu
+  daily: {}
+  quests: {}
+  rules: {}
+  staffpanel:
+    description: Opens the StaffEssentials staff panel
+    permission: staffessentials.panel
+  staffchat:
+    aliases:
+    - sc
+    description: Message the staff channel
+    permission: totemmc.staff.chat
+  totemadmin:
+    permission: totemmc.admin
+  holograms:
+    aliases:
+    - tholo
+    - totemholo
+    description: Place and manage TotemMC spawn holograms
+    usage: /tholo help
+  clan:
+    description: Open clan empire GUI and manage clans
+    usage: /clan create <name> | /clan setleader <player>
+  crates:
+    description: Open the TotemMC crate market or in-game editor
+  cratekey:
+    description: Give crate keys
+    usage: /cratekey give <playername> <crate-key> <amount>
+  totemmarket:
+    aliases:
+    - tmarket
+    - market
+    description: Browse TotemMC's market or manage its merchants.
+  totempotions:
+    description: Custom potion admin and help
+    usage: /totempotions [menu|list|give <player> <type> [amount]|reload]
+    aliases:
+    - tpotions
+    - potions
+  duels:
+    aliases:
+    - duel
+    - vd
+    description: Open the duel hub
+    usage: /duels [admin|leave|challenge <player>|create <arena>|rename <arena> <name>]
+  punish:
+    description: Open the punishment GUI (Helper and above)
+    aliases:
+    - punishments
+    usage: /punish [player]
+  vw:
+    description: Open the verbal warning GUI (Trainee and above)
+    aliases:
+    - verbalwarn
+    usage: /vw [player]
+permissions:
+  totempacks.limit.2:
+    description: Unlock the first 2 TotemPacks vaults
+    default: false
+  totempacks.limit.3:
+    description: Unlock the first 3 TotemPacks vaults
+    default: false
+  totempacks.limit.4:
+    description: Unlock the first 4 TotemPacks vaults
+    default: false
+  totempacks.limit.5:
+    description: Unlock the first 5 TotemPacks vaults
+    default: false
+  totempacks.limit.6:
+    description: Unlock the first 6 TotemPacks vaults
+    default: false
+  totempacks.limit.7:
+    description: Unlock the first 7 TotemPacks vaults
+    default: false
+  totempacks.limit.8:
+    description: Unlock the first 8 TotemPacks vaults
+    default: false
+  totempacks.limit.9:
+    description: Unlock the first 9 TotemPacks vaults
+    default: false
+  totempacks.limit.10:
+    description: Unlock the first 10 TotemPacks vaults
+    default: false
+  totempacks.limit.11:
+    description: Unlock the first 11 TotemPacks vaults
+    default: false
+  totempacks.limit.12:
+    description: Unlock the first 12 TotemPacks vaults
+    default: false
+  totempacks.limit.13:
+    description: Unlock the first 13 TotemPacks vaults
+    default: false
+  totempacks.limit.14:
+    description: Unlock the first 14 TotemPacks vaults
+    default: false
+  totempacks.limit.15:
+    description: Unlock the first 15 TotemPacks vaults
+    default: false
+  totemac.staff:
+    default: op
+  totemac.reload:
+    default: op
+  totemac.bypass:
+    default: false
+  totembroadcast.use:
+    description: Access the template command.
+    default: false
+  totembroadcast.send:
+    description: Send chat broadcasts and use or preview templates.
+    default: op
+    children:
+      totembroadcast.use: true
+  totembroadcast.reload:
+    description: Reload the broadcast configuration.
+    default: op
+    children:
+      totembroadcast.use: true
+  totemdiscordboards.admin:
+    default: op
+  totemessence.admin:
+    default: op
+  totemevents.admin:
+    default: op
+  totemfishing.use:
+    default: true
+  totemgear.use:
+    default: true
+  totemgear.reload:
+    default: op
+  toteminvite.use:
+    default: true
+  toteminvite.admin:
+    default: op
+  toteminvite.admin.edit:
+    default: op
+  totemvoting.use:
+    default: true
+  totemvoting.admin:
+    default: op
+  velociiitysperks.use:
+    default: true
+  velociiitysperks.admin:
+    default: op
+  totembotbridge.reward.admin:
+    default: op
+  totemchristmasadvent.admin:
+    description: Reload the Christmas Advent configuration.
+    default: op
+  totemcosmetics.admin:
+    default: op
+  totemcosmetics.all:
+    default: op
+  totemskills.use:
+    default: true
+  totemskills.admin:
+    default: op
+  totemmc.warps.use:
+    description: Open the TotemMC warp menu
+    default: true
+  totemmc.warps.admin:
+    description: Set and clear TotemMC warp locations
+    default: op
+  totemmc.kits.admin:
+    description: Edit and save server kits
+    default: op
+  totemmc.guardian.admin:
+    description: Manage Guardian NPC and set mastery levels
+    default: op
+  totemmc.servermanager:
+    default: op
+  totemmc.servermanager.staff:
+    default: op
+  totemmc.servermanager.economy:
+    default: op
+  totemmc.servermanager.survival:
+    default: op
+  totemmc.servermanager.items:
+    default: op
+  totemmc.servermanager.server:
+    default: op
+  totemmc.shulkerbase.admin:
+    default: op
+  totemmc.use:
+    default: true
+    description: Activate the ten custom power totems
+  totemmc.admin:
+    default: op
+    description: Manage TotemMC and bypass claims
+  totemmc.staff:
+    default: op
+    description: Open the staff panel and inspect online players
+  totemmc.staff.verbalwarn:
+    default: op
+    description: Issue logged trainee verbal warnings for chat violations
+  totemmc.staff.players:
+    default: op
+    description: View player management and player profiles
+  totemmc.staff.tempban:
+    default: op
+  totemmc.staff.mute:
+    default: op
+  totemmc.staff.banip:
+    default: op
+  totemmc.staff.tempbanip:
+    default: op
+  totemmc.staff.ban:
+    default: op
+  totemmc.staff.vanish:
+    default: op
+  totemmc.staff.teleporthere:
+    default: op
+  totemmc.staff.teleport:
+    default: op
+    description: Teleport to online players
+  totemmc.staff.warn:
+    default: op
+    description: Issue staff warnings
+  totemmc.staff.kick:
+    default: op
+    description: Kick online players from the staff panel
+  totemmc.staff.history:
+    default: op
+    description: View staff action history
+  totemmc.staff.chat:
+    default: op
+    description: Send and receive staff chat
+  totemmc.staff.exempt:
+    default: false
+    description: Exempt a player from panel warnings and kicks
+  totemmc.holograms:
+    default: op
+    description: Create, edit and remove TotemCore holograms
+  totemclans.admin:
+    default: op
+  totemmc.admin.rtpportal:
+    description: Manage RTP portals
+    default: op
+  totemmc.shops.admin:
+    description: Customize Essence and Shard shops
+    default: op
+  totemmc.scoreboard.admin:
+    default: op
+  totemmc.owner:
+    description: Allows owner-only administrative controls (also requires OP)
+    default: false
+  staffessentials.panel:
+    default: false
+  staffessentials.admin:
+    default: false
+  staffessentials.moderation:
+    default: false
+  staffessentials.players:
+    default: false
+  staffessentials.inventory:
+    default: false
+  staffessentials.history:
+    default: false
+  staffessentials.reports:
+    default: false
+  staffessentials.freeze:
+    default: false
+  staffessentials.tools:
+    default: false
+  staffessentials.world:
+    default: false
+  staffessentials.editor:
+    default: false
+  totemmc.adminpanel.access:
+    default: false
+    description: Admin panel access access
+  totemmc.adminpanel.moderation:
+    default: op
+    description: Admin panel moderation access
+  totemmc.adminpanel.players:
+    default: op
+    description: Admin panel players access
+  totemmc.adminpanel.advancedplayers:
+    default: op
+    description: Admin panel advancedplayers access
+  totemmc.adminpanel.tools:
+    default: op
+    description: Admin panel tools access
+  totemmc.adminpanel.inventory:
+    default: op
+    description: Admin panel inventory access
+  totemmc.adminpanel.reports:
+    default: op
+    description: Admin panel reports access
+  totemmc.adminpanel.editor:
+    default: op
+    description: Admin panel editor access
+  totemmc.adminpanel.world:
+    default: op
+    description: Admin panel world access
+  totemmc.adminpanel.settings:
+    default: op
+    description: Admin panel settings access
+  totemmc.adminpanel.ranks:
+    default: op
+    description: Admin panel ranks access
+  totemmc.adminpanel.economy:
+    default: op
+    description: Admin panel economy access
+  totemmc.adminpanel.items:
+    default: op
+    description: Admin panel items access
+  totemmc.adminpanel.regions:
+    default: op
+    description: Admin panel regions access
+  totemmc.adminpanel.commands:
+    default: op
+    description: Admin panel commands access
+  totemmc.adminpanel.plugins:
+    default: op
+    description: Admin panel plugins access
+  totemmc.adminpanel.shops:
+    default: op
+    description: Admin panel shops access
+  totemmc.adminpanel.events:
+    default: op
+    description: Admin panel events access
+  totemmc.adminpanel.performance:
+    default: op
+    description: Admin panel performance access
+  totemmc.adminpanel.chat:
+    default: op
+    description: Admin panel chat access
+  totemmc.adminpanel.backups:
+    default: op
+    description: Admin panel backups access
+  totemmc.adminpanel.server:
+    default: op
+    description: Admin panel server access
+  staffessentials.verbal:
+    description: Trainee access to verbal warning GUI only
+    default: false
+  totemcrates.use:
+    default: true
+  totemcrates.admin.edit:
+    default: op
+  totemcrates.admin.keys:
+    default: op
+  totemcrates.admin.locations:
+    default: op
+  totemmarket.admin:
+    default: op
+  totemmarket.use:
+    default: true
+  totempotions.admin:
+    default: op
+  velociiitysduels.use:
+    default: true
+  velociiitysduels.admin:
+    default: op
